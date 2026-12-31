@@ -13,7 +13,7 @@ const toastRegion = $('#toast-region');
 
 const DEFAULTS = {
   version: APP_VERSION,
-  profile: { name: 'برنامه‌ریز من' },
+  profile: { name: 'لیلی' },
   preferences: {
     theme: 'dark', accent: 'violet', dailyGoalMin: 180,
     dayStart: '07:00', dayEnd: '22:00', highEnergyStart: '08:00', highEnergyEnd: '12:00', maxPlanMin: 360,
@@ -104,11 +104,11 @@ function updateChrome() {
   const key = today();
   setText('#sidebar-date', new Intl.DateTimeFormat('fa-IR', { calendar: 'persian', dateStyle: 'full' }).format(new Date()));
   setText('#top-date', new Intl.DateTimeFormat('fa-IR', { calendar: 'persian', month: 'long', day: 'numeric', weekday: 'long' }).format(new Date()));
-  const name = state.profile.name?.trim() || 'برنامه‌ریز من';
+  const name = state.profile.name?.trim() || 'لیلی';
   setText('#profile-name', name);
   setText('#profile-avatar', [...name][0] || 'ر');
-  const titleMap = { dashboard: 'نمای کلی', planner: 'برنامه‌ریز', subjects: 'موضوعات و درس‌ها', focus: 'تمرکز و تایمر', insights: 'گزارش عملکرد', habits: 'عادت‌ها و اهداف', settings: 'تنظیمات' };
-  setText('#page-title', titleMap[currentView] || 'راه ۱۸۰');
+  const titleMap = { dashboard: 'نمای کلی', planner: 'برنامه‌ریز', subjects: 'موضوعات و درس‌ها', focus: 'تمرکز', insights: 'گزارش عملکرد', habits: 'عادت‌ها و اهداف', settings: 'تنظیمات' };
+  setText('#page-title', titleMap[currentView] || 'Awesome');
   $$('.nav-item, .mobile-nav-item').forEach(button => button.classList.toggle('active', button.dataset.view === currentView));
   setText('#sidebar-date', new Intl.DateTimeFormat('fa-IR', { calendar: 'persian', dateStyle: 'full' }).format(parseDateKey(key)));
 }
@@ -185,7 +185,7 @@ function miniWeeklyBars() {
 }
 
 function renderDashboard() {
-  const name = state.profile.name?.trim() || 'دوست من';
+  const name = state.profile.name?.trim() || 'لیلی';
   const completed = state.tasks.filter(task => task.status === 'done' && task.completedAt?.slice(0, 10) === today()).length;
   const pending = getPendingTasks();
   const todayTasks = pending.filter(task => task.deadline === today() || task.blocks?.some(block => block.date === today()) || task.date === today());
@@ -198,15 +198,15 @@ function renderDashboard() {
   const subjects = state.subjects.slice(0, 4);
   const todayMins = Math.floor(seconds / 60);
   const subjectTotal = state.subjects.length;
-  return `<div class="page-heading"><div><span class="eyebrow">${fmtDate(today(), { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>سلام ${esc(name)}، آماده‌ای؟</h1><p>امروز قرار نیست همه‌چیز را تمام کنی؛ فقط قدم بعدی را درست بردار.</p></div><button class="secondary-btn" data-action="daily-checkin">✦ ثبت حال امروز</button></div>
+  return `<div class="page-heading"><div><span class="eyebrow">${fmtDate(today(), { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>سلام ${esc(name)}، آماده‌ای؟</h1><p>امروز قرار نیست همه‌چیز رو تموم کنی فقط قدم بعدیت رو درست بردار.</p></div><button class="secondary-btn" data-action="daily-checkin">✦ ثبت حال امروز</button></div>
   <div class="dashboard-grid"><div class="dashboard-main">
-    <section class="panel hero-card"><div class="hero-content"><div class="hero-kicker"><span></span> مسیر پیشرفت امروز</div><h2>تمرکز روی چیزی که اهمیت دارد.</h2><p>${pct >= 100 ? 'هدف تمرکز امروزت را کامل کردی. ادامه بده، اما به استراحت هم احترام بگذار.' : `تا رسیدن به هدف روزانه، ${minutesLabel(Math.max(0, goal - todayMins))} تمرکز نیاز داری.`}</p><div class="hero-progress"><div class="progress-track"><i class="progress-fill" style="width:${pct}%"></i></div><strong>${fa(Math.round(pct))}٪</strong></div><div class="hero-actions"><button class="primary-btn small" data-view="focus">${icon('play')} شروع تمرکز</button><button class="secondary-btn small" data-view="planner">دیدن برنامه</button></div></div><div class="hero-orbit"><span>${fa(Math.min(99, Math.round(pct)))}</span></div></section>
+    <section class="panel hero-card"><div class="hero-content"><div class="hero-kicker"><span></span> مسیر پیشرفت امروز</div><h2>تمرکز روی چیزیه که اهمیت داره.</h2><p>${pct >= 100 ? 'هدف تمرکز امروزت رو کامل کردی. ادامه بده، اما به استراحت یادت نره.' : `تا رسیدن به هدف روزانه ، ${minutesLabel(Math.max(0, goal - todayMins))} تمرکز نیاز داری.`}</p><div class="hero-progress"><div class="progress-track"><i class="progress-fill" style="width:${pct}%"></i></div><strong>${fa(Math.round(pct))}٪</strong></div><div class="hero-actions"><button class="primary-btn small" data-view="focus">${icon('play')} شروع تمرکز</button><button class="secondary-btn small" data-view="planner">دیدن برنامه</button></div></div><div class="hero-orbit"><span>${fa(Math.min(99, Math.round(pct)))}</span></div></section>
     <div class="metric-grid">${metricCard('زمان مطالعه امروز', minutesLabel(todayMins), 'ثبت‌شده با تایمر', 'timer')}${metricCard('کارهای تکمیل‌شده', fa(completed), `${fa(pending.length)} کار باقی‌مانده`, 'check')}${metricCard('روزهای پیوسته', fa(streak), 'بر اساس هدف روزانه', 'flame')}${metricCard('موضوعات فعال', fa(subjectTotal), 'قابل ویرایش و شخصی‌سازی', 'book')}</div>
-    <section class="panel"><div class="panel-title"><div><h3>برنامهٔ امروز</h3><p>${todayBlocks.length ? `${fa(todayBlocks.length)} بازهٔ زمانی ثبت‌شده` : 'کارهای مهم را به زمان مشخص متصل کن.'}</p></div><button class="link-btn" data-view="planner">مشاهدهٔ برنامه‌ریز ←</button></div>${displayedTasks.length ? `<div class="task-list">${displayedTasks.slice(0, 6).map(task => taskRow(task)).join('')}</div>` : emptyState('برنامه‌ات هنوز خالی است','یک کار اضافه کن یا از برنامه‌ریز بخواه برنامهٔ واقع‌بینانه‌ای برایت بچیند.','افزودن کار','add-task')}</section>
+    <section class="panel"><div class="panel-title"><div><h3>برنامهٔ امروز</h3><p>${todayBlocks.length ? `${fa(todayBlocks.length)} بازهٔ زمانی ثبت‌شده` : 'کارهای مهم رو به زمان مشخص متصل کن.'}</p></div><button class="link-btn" data-view="planner">مشاهدهٔ برنامه‌ریز ←</button></div>${displayedTasks.length ? `<div class="task-list">${displayedTasks.slice(0, 6).map(task => taskRow(task)).join('')}</div>` : emptyState('برنامه‌ات هنوز خالی است','یک کار اضافه کن یا از برنامه‌ریز بخواه برنامهٔ واقع‌بینانه‌ای برایت بچیند.','افزودن کار','add-task')}</section>
   </div><div class="dashboard-side">
     <section class="panel"><div class="panel-title"><div><h3>روند هفت روز اخیر</h3><p>دقایق مطالعهٔ ثبت‌شده</p></div><span class="soft-pill">۷ روز</span></div>${miniWeeklyBars()}<div class="side-stat"><span>کل زمان مطالعه</span><strong>${minutesLabel(Math.floor(state.sessions.filter(s => s.date >= addDays(today(), -6) && s.date <= today()).reduce((sum, item) => sum + item.elapsedSeconds, 0) / 60))}</strong></div></section>
     <section class="panel"><div class="panel-title"><div><h3>موضوعات من</h3><p>شروع سریع تایمر هر موضوع</p></div><button class="link-btn" data-view="subjects">همه</button></div>${subjects.length ? `<div class="quick-subjects">${subjects.map(subject => `<button class="subject-chip" data-action="start-subject" data-id="${esc(subject.id)}"><span class="subject-emoji" style="--subject-color:${esc(subject.color)}">${esc(subject.emoji)}</span><div><strong>${esc(subject.name)}</strong><small>${minutesLabel(Math.floor(state.sessions.filter(s => s.subjectId === subject.id && s.date === today()).reduce((sum, s) => sum + s.elapsedSeconds, 0) / 60))}</small></div></button>`).join('')}</div>` : emptyState('هنوز موضوعی نداری','درس، زبان، پروژه یا هر موضوع دیگری را اضافه کن.','افزودن موضوع','add-subject')}</section>
-    <section class="panel"><div class="panel-title"><div><h3>یادآوری مهم</h3><p>مرور کوتاه قبل از شروع</p></div><span class="soft-pill">✦</span></div><p class="small-note">برنامهٔ خوب باید قابل اجرا باشد. حداکثر ظرفیت مطالعه را رعایت کن، بین بلوک‌ها استراحت بگذار و کارهای عقب‌افتاده را بدون سرزنش دوباره زمان‌بندی کن.</p></section>
+    <section class="panel"><div class="panel-title"><div><h3>یادآوری مهم</h3><p>مرور کوتاه قبل از شروع</p></div><span class="soft-pill">✦</span></div><p class="small-note">برنامهٔ خوب باید قابل اجرا باشه. حداکثر ظرفیت مطالعه رو رعایت کن، بین بلوک‌ها استراحت بذار و کارهای عقب‌افتاده رو بدون سرزنش دوباره زمان‌بندی کن.</p></section>
   </div></div>`;
 }
 
@@ -242,7 +242,7 @@ function renderDayPlanner() {
   const blocks = getTaskBlocksForDate(plannerDate).sort((a, b) => a.start.localeCompare(b.start));
   const unscheduled = getPendingTasks().filter(task => task.deadline === plannerDate && !(task.blocks || []).some(block => block.date === plannerDate));
   const agenda = blocks.map(block => `<div class="agenda-row"><div class="agenda-time">${esc(block.start)}</div><div class="agenda-content" style="--subject-color:${esc(subjectColor(findSubject(block.task.subjectId)))}"><strong>${esc(block.task.title)}</strong><small>${fa(block.minutes)} دقیقه · ${block.kind === 'manual' ? 'زمان‌بندی دستی' : 'چیدمان هوشمند'}</small></div></div>`).join('');
-  return `<section class="panel"><div class="panel-title"><div><h3>برنامهٔ ${fmtDate(plannerDate, { day: 'numeric', month: 'long' })}</h3><p>${fa(blocks.length)} بازهٔ زمان‌بندی‌شده</p></div><button class="secondary-btn small" data-action="add-task">${icon('plus')} افزودن کار</button></div>${blocks.length ? `<div class="day-agenda">${agenda}</div>` : emptyState('هنوز بازه‌ای برای این روز نداری','یک کار اضافه کن یا برنامه‌ریزی هوشمند را اجرا کن.','افزودن کار','add-task')}${unscheduled.length ? `<div class="section-gap"><div class="panel-title"><h3>کارهای دارای موعد در این روز</h3></div><div class="task-list">${unscheduled.map(task => taskRow(task)).join('')}</div></div>` : ''}</section>`;
+  return `<section class="panel"><div class="panel-title"><div><h3>برنامهٔ ${fmtDate(plannerDate, { day: 'numeric', month: 'long' })}</h3><p>${fa(blocks.length)} بازهٔ زمان‌بندی‌شده</p></div><button class="secondary-btn small" data-action="add-task">${icon('plus')} افزودن کار</button></div>${blocks.length ? `<div class="day-agenda">${agenda}</div>` : emptyState('هنوز بازه‌ای برای این روز نداری','یک کار اضافه کن یا برنامه‌ریزی هوشمند رو اجرا کن.','افزودن کار','add-task')}${unscheduled.length ? `<div class="section-gap"><div class="panel-title"><h3>کارهای دارای موعد در این روز</h3></div><div class="task-list">${unscheduled.map(task => taskRow(task)).join('')}</div></div>` : ''}</section>`;
 }
 
 function renderMonthPlanner() {
@@ -270,10 +270,10 @@ function renderPlanner() {
   const allBlocks = getTaskBlocksForRange(start, addDays(start, days - 1));
   const planMinutes = allBlocks.reduce((sum, block) => sum + Number(block.minutes || 0), 0);
   const meta = state.planMeta;
-  return `<div class="page-heading"><div><span class="eyebrow">کنترل زمان، نه پرکردن زمان</span><h1>برنامه‌ریز هوشمند</h1><p>برنامهٔ روزانه، هفتگی و ماهانه را با ظرفیت واقعی خودت تنظیم کن.</p></div></div>
+  return `<div class="page-heading"><div><span class="eyebrow">کنترل زمان، نه پرکردن زمان</span><h1>برنامه‌ریز هوشمند</h1><p>برنامهٔ روزانه، هفتگی و ماهانه رو با ظرفیت واقعی خودت تنظیم کن.</p></div></div>
     ${plannerControls()}<div class="plan-summary"><span>⏱ زمان‌بندی‌شده <strong>${minutesLabel(planMinutes)}</strong></span><span>◷ کارهای باز <strong>${fa(getPendingTasks().length)}</strong></span><span>✦ ظرفیت روزانه <strong>${minutesLabel(state.preferences.maxPlanMin || 360)}</strong></span>${meta ? `<span class="text-good">آخرین چیدمان: ${fmtDate(meta.date, { day: 'numeric', month: 'short' })}</span>${meta.unscheduledCount ? `<span class="text-warning">${fa(meta.unscheduledCount)} کار جا‌نشده</span>` : ''}${meta.conflicts?.length ? `<span class="text-danger">${fa(meta.conflicts.length)} تداخل دستی</span>` : ''}` : ''}</div>${meta?.conflicts?.length ? `<section class="panel section-gap" style="border-color:rgba(255,126,145,.24)"><div class="panel-title"><h3>تداخل بازه‌های دستی</h3><span class="priority-pill urgent">نیاز به اصلاح</span></div><div class="task-list">${meta.conflicts.slice(0,5).map(conflict => `<div class="task-row"><div class="task-info"><strong>${esc(conflict.first)} · ${esc(conflict.second)}</strong><small>${fmtDate(conflict.date, { day:'numeric', month:'long' })} · ${esc(conflict.firstStart)}–${esc(conflict.firstEnd)} / ${esc(conflict.secondStart)}–${esc(conflict.secondEnd)}</small></div></div>`).join('')}</div></section>` : ''}${meta?.unscheduled?.length ? `<section class="panel section-gap"><div class="panel-title"><h3>کارهایی که در ظرفیت جا نشدند</h3><span class="soft-pill">باقی‌مانده</span></div><div class="task-list">${meta.unscheduled.slice(0,8).map(item => `<div class="task-row"><div class="task-info"><strong>${esc(item.title)}</strong><small>${minutesLabel(item.minutes)} زمان باقی‌مانده</small></div></div>`).join('')}</div></section>` : ''}
     ${plannerMode === 'week' ? renderWeekPlanner() : plannerMode === 'day' ? renderDayPlanner() : renderMonthPlanner()}
-    <section class="panel section-gap"><div class="panel-title"><div><h3>کارهای برنامه‌ریزی‌نشده</h3><p>کارهایی که هنوز زمان مشخص ندارند.</p></div><button class="link-btn" data-action="add-task">افزودن کار +</button></div>${getPendingTasks().filter(task => !(task.blocks || []).length).length ? `<div class="task-list">${getPendingTasks().filter(task => !(task.blocks || []).length).slice(0, 6).map(task => taskRow(task)).join('')}</div>` : `<p class="small-note">همهٔ کارهای باز حداقل یک بازهٔ زمانی دارند؛ تاریخ و ظرفیت را بازبینی کن.</p>`}</section>`;
+    <section class="panel section-gap"><div class="panel-title"><div><h3>کارهای برنامه‌ریزی‌نشده</h3><p>کارهایی که هنوز زمان مشخص ندارن.</p></div><button class="link-btn" data-action="add-task">افزودن کار +</button></div>${getPendingTasks().filter(task => !(task.blocks || []).length).length ? `<div class="task-list">${getPendingTasks().filter(task => !(task.blocks || []).length).slice(0, 6).map(task => taskRow(task)).join('')}</div>` : `<p class="small-note">همهٔ کارهای باز حداقل یک بازهٔ زمانی دارند؛ تاریخ و ظرفیت را بازبینی کن.</p>`}</section>`;
 }
 
 let focusSubjectId = null;
@@ -284,7 +284,7 @@ function subjectMinutes(id, startKey = addDays(today(), -6), endKey = today()) {
 function renderSubjects() {
   const weekStart = startOfWeek(today());
   const total = getStudyStats(state.sessions, state.subjects, weekStart, addDays(weekStart, 6)).totalSeconds;
-  return `<div class="page-heading"><div><span class="eyebrow">هر موضوع، یک مسیر مستقل</span><h1>موضوعات و درس‌ها</h1><p>هر چیزی را که می‌خواهی یاد بگیری اضافه کن؛ زمان هر موضوع جداگانه ثبت می‌شود.</p></div><button class="primary-btn" data-action="add-subject">${icon('plus')} موضوع جدید</button></div>
+  return `<div class="page-heading"><div><span class="eyebrow">هر موضوع، یک مسیر مستقل</span><h1>موضوعات و درس‌ها</h1><p>هر چیزی رو که می‌خوای یاد بگیری اضافه کن؛ زمان هر موضوع جداگانه ثبت میشن.</p></div><button class="primary-btn" data-action="add-subject">${icon('plus')} موضوع جدید</button></div>
     <div class="plan-summary"><span>📚 تعداد موضوع‌ها <strong>${fa(state.subjects.length)}</strong></span><span>⏱ مطالعهٔ این هفته <strong>${minutesLabel(Math.floor(total / 60))}</strong></span><span>▶ تایمر فعال <strong>${state.timer ? esc(findSubject(state.timer.subjectId)?.name || state.timer.subjectName) : 'ندارد'}</strong></span></div>
     ${state.subjects.length ? `<div class="subject-grid">${state.subjects.map(subject => {
       const minutes = subjectMinutes(subject.id);
@@ -292,11 +292,11 @@ function renderSubjects() {
       const progress = target ? Math.min(100, minutes / target * 100) : 0;
       const isActive = state.timer?.subjectId === subject.id;
       return `<article class="subject-card" style="--subject-color:${esc(subject.color)}"><div class="subject-card-top"><span class="subject-emoji" style="--subject-color:${esc(subject.color)}">${esc(subject.emoji)}</span><div class="inline-actions"><button class="circle-btn" data-action="edit-subject" data-id="${esc(subject.id)}" aria-label="ویرایش">${icon('edit')}</button><button class="circle-btn" data-action="delete-subject" data-id="${esc(subject.id)}" aria-label="حذف">${icon('trash')}</button></div></div><h3>${esc(subject.name)}</h3><p>${esc(subject.description || 'بدون توضیحات')}</p><div class="subject-total"><strong>${minutesLabel(minutes)}</strong><span>این هفته</span></div>${target ? `<div class="progress-track"><i class="progress-fill" style="width:${progress}%"></i></div><div class="side-stat"><span>هدف هفتگی</span><strong>${minutesLabel(target)}</strong></div>` : `<small class="text-muted">برای این موضوع هدف هفتگی تعیین نشده.</small>`}<div class="subject-card-actions"><button class="primary-btn small" data-action="start-subject" data-id="${esc(subject.id)}">${icon(isActive && state.timer.status === 'running' ? 'pause' : 'play')}${isActive ? (state.timer.status === 'running' ? 'تایمر فعال' : 'ادامه تایمر') : 'شروع مطالعه'}</button><button class="secondary-btn small" data-action="subject-history" data-id="${esc(subject.id)}">گزارش</button></div></article>`;
-    }).join('')}</div>` : emptyState('اولین موضوعت را بساز','موضوع می‌تواند زبان آلمانی، برنامه‌نویسی، تاریخ، ورزش یا هر چیزی باشد.','افزودن موضوع','add-subject')}
+    }).join('')}</div>` : emptyState('اولین موضوعت رو بساز','موضوع میتونه زبان آلمانی، برنامه‌نویسی، تاریخ، ورزش یا هر چیزی باشه.','افزودن موضوع','add-subject')}
     <section class="panel section-gap"><div class="panel-title"><div><h3>آخرین جلسات ثبت‌شده</h3><p>گزارش دقیق هر جلسهٔ مطالعه</p></div><button class="link-btn" data-view="insights">گزارش کامل</button></div>${state.sessions.length ? `<div class="task-list">${state.sessions.slice().sort((a,b) => (b.endedAt || '').localeCompare(a.endedAt || '')).slice(0,5).map(session => {
       const subject = findSubject(session.subjectId);
       return `<div class="timer-log-item"><span class="subject-emoji" style="--subject-color:${esc(subjectColor(subject))}">${esc(subjectEmoji(subject))}</span><div><strong>${esc(session.subjectName || subject?.name || 'موضوع حذف‌شده')}</strong><small>${fmtDate(session.date, { day:'numeric', month:'long' })}${session.note ? ` · ${esc(session.note)}` : ''}</small></div><b>${timeLabel(session.elapsedSeconds)}</b><button class="circle-btn" data-action="edit-session" data-id="${esc(session.id)}" aria-label="ویرایش رکورد">${icon('edit')}</button></div>`;
-    }).join('')}</div>` : `<p class="small-note">هنوز جلسه‌ای ذخیره نشده. با شروع تایمر، این فهرست به‌صورت خودکار تکمیل می‌شود.</p>`}</section>`;
+    }).join('')}</div>` : `<p class="small-note">هنوز جلسه‌ای ذخیره نشده. با شروع تایمر، این فهرست به‌صورت خودکار تکمیل میشه.</p>`}</section>`;
 }
 
 function timerElapsed(timer = state.timer) { return timer ? getSessionSeconds(timer) : 0; }
@@ -311,7 +311,7 @@ function timerProgress(timer = state.timer) {
   return Math.min(100, timerElapsed(timer) / timer.plannedSeconds * 100);
 }
 function timerLogRows(sessions) {
-  if (!sessions.length) return `<p class="small-note">بعد از اولین جلسه، گزارش اینجا نمایش داده می‌شود.</p>`;
+  if (!sessions.length) return `<p class="small-note">بعد از اولین جلسه، گزارش اینجا نمایش داده میشه.</p>`;
   return sessions.slice().sort((a,b) => (b.endedAt || '').localeCompare(a.endedAt || '')).slice(0,6).map(session => {
     const subject = findSubject(session.subjectId);
     return `<div class="timer-log-item"><span class="subject-emoji" style="--subject-color:${esc(subjectColor(subject))}">${esc(subjectEmoji(subject))}</span><div><strong>${esc(session.subjectName || subject?.name || 'موضوع حذف‌شده')}</strong><small>${fmtDate(session.date, { day:'numeric', month:'short' })}</small></div><b>${timeLabel(session.elapsedSeconds)}</b></div>`;
@@ -352,16 +352,16 @@ function renderInsights() {
     const pct = stats.totalSeconds ? item.seconds / stats.totalSeconds * 100 : 0;
     const subject = findSubject(item.id);
     return `<div class="breakdown-row"><div class="breakdown-head"><span><i class="legend-dot" style="background:${esc(subjectColor(subject))}"></i>${esc(item.name)}</span><strong>${minutesLabel(Math.floor(item.seconds / 60))}</strong></div><div class="breakdown-track"><i style="width:${pct}%;--subject-color:${esc(subjectColor(subject))}"></i></div></div>`;
-  }).join('') : `<p class="small-note">هنوز داده‌ای برای نمایش وجود ندارد. تایمر مطالعه را شروع کن.</p>`;
+  }).join('') : `<p class="small-note">هنوز داده‌ای برای نمایش وجود نداره. تایمر مطالعه را شروع کن.</p>`;
   const doneTasks = state.tasks.filter(task => task.status === 'done' && task.completedAt && task.completedAt.slice(0,10) >= start && task.completedAt.slice(0,10) <= end).length;
   const avg = Math.round(stats.totalSeconds / 60 / 7);
-  return `<div class="page-heading"><div><span class="eyebrow">اندازه‌گیری برای اصلاح مسیر</span><h1>گزارش عملکرد</h1><p>عملکرد هفت روز اخیر را ببین؛ هدف گزارش، شناخت الگوهاست نه قضاوت خودت.</p></div><span class="soft-pill">${fmtDate(start, { day:'numeric', month:'short' })} تا امروز</span></div>
+  return `<div class="page-heading"><div><span class="eyebrow">اندازه‌گیری برای اصلاح مسیر</span><h1>گزارش عملکرد</h1><p>عملکرد هفت روز اخیرت رو ببین؛ هدف گزارش، شناخت الگوهاست نه قضاوت خودت.</p></div><span class="soft-pill">${fmtDate(start, { day:'numeric', month:'short' })} تا امروز</span></div>
     <div class="metric-grid" style="margin-bottom:15px">${metricCard('کل زمان مطالعه', minutesLabel(Math.floor(stats.totalSeconds / 60)), 'در هفت روز اخیر', 'timer')}${metricCard('میانگین روزانه', minutesLabel(avg), 'زمان ثبت‌شده در روز', 'chart')}${metricCard('جلسات مطالعه', fa(stats.sessionCount), 'جلسات ذخیره‌شده', 'book')}${metricCard('کارهای تکمیل‌شده', fa(doneTasks), 'در هفت روز اخیر', 'check')}</div>
     <div class="chart-grid"><section class="panel"><div class="panel-title"><div><h3>نمودار مطالعهٔ روزانه</h3><p>بر حسب دقیقه</p></div><span class="soft-pill">۷ روز</span></div><div class="chart-bars">${bars}</div><div class="chart-legend section-gap"><i class="legend-dot" style="background:var(--accent-2)"></i><span>زمان مطالعهٔ ثبت‌شده</span></div></section><section class="panel"><div class="panel-title"><div><h3>توزیع زمان بین موضوع‌ها</h3><p>سهم هر موضوع از کل زمان</p></div></div><div class="subject-breakdown">${breakdown}</div></section></div>
-    <section class="panel section-gap"><div class="panel-title"><div><h3>تاریخچهٔ جلسات</h3><p>هر بار شروع و پایان تایمر یک رکورد مستقل می‌سازد.</p></div><span class="soft-pill">${fa(state.sessions.length)} جلسه</span></div>${state.sessions.length ? `<div class="task-list">${state.sessions.slice().sort((a,b) => (b.endedAt || '').localeCompare(a.endedAt || '')).slice(0,20).map(session => {
+    <section class="panel section-gap"><div class="panel-title"><div><h3>تاریخچهٔ جلسات</h3><p>هر بار شروع و پایان تایمر یک رکورد مستقل میسازه.</p></div><span class="soft-pill">${fa(state.sessions.length)} جلسه</span></div>${state.sessions.length ? `<div class="task-list">${state.sessions.slice().sort((a,b) => (b.endedAt || '').localeCompare(a.endedAt || '')).slice(0,20).map(session => {
       const subject = findSubject(session.subjectId);
       return `<div class="timer-log-item"><span class="subject-emoji" style="--subject-color:${esc(subjectColor(subject))}">${esc(subjectEmoji(subject))}</span><div><strong>${esc(session.subjectName || subject?.name || 'موضوع حذف‌شده')}</strong><small>${fmtDate(session.date, { day:'numeric', month:'long', year:'numeric' })} · ${session.startedAt ? new Date(session.startedAt).toLocaleTimeString('fa-IR', { hour:'2-digit', minute:'2-digit' }) : ''}${session.note ? ` · ${esc(session.note)}` : ''}</small></div><b>${timeLabel(session.elapsedSeconds)}</b><button class="circle-btn" data-action="edit-session" data-id="${esc(session.id)}" aria-label="ویرایش رکورد">${icon('edit')}</button><button class="circle-btn" data-action="delete-session" data-id="${esc(session.id)}" aria-label="حذف رکورد">${icon('trash')}</button></div>`;
-    }).join('')}</div>` : emptyState('هنوز گزارشی وجود ندارد','با تایمر مطالعه، آمار واقعی و قابل‌اعتماد ساخته می‌شود.','رفتن به تایمر','focus')}</section>`;
+    }).join('')}</div>` : emptyState('هنوز گزارشی وجود نداره','با تایمر مطالعه، آمار واقعی و قابل‌اعتماد ساخته میشه.','رفتن به تایمر','focus')}</section>`;
 }
 
 function goalProgress(goal) {
@@ -392,15 +392,15 @@ function renderHabits() {
     const targetLabel = goal.metric === 'minutes' ? minutesLabel(goal.target) : `${fa(goal.target)} ${suffix}`;
     return `<article class="goal-card"><div class="goal-card-top"><div><strong>${esc(goal.title)}</strong><small>${goal.level === 'weekly' ? 'هدف هفتگی' : 'هدف ماهانه'}</small></div><div class="inline-actions"><span class="soft-pill">${fa(Math.round(percent))}٪</span><button class="circle-btn" data-action="edit-goal" data-id="${esc(goal.id)}" aria-label="ویرایش هدف">${icon('edit')}</button><button class="circle-btn" data-action="delete-goal" data-id="${esc(goal.id)}" aria-label="حذف هدف">${icon('trash')}</button></div></div><div class="side-stat"><span>پیشرفت</span><strong>${display} از ${targetLabel}</strong></div><div class="progress-track"><i class="progress-fill" style="width:${percent}%"></i></div>${goal.metric === 'manual' ? `<div class="inline-actions section-gap"><button class="ghost-btn" data-action="goal-progress" data-id="${esc(goal.id)}" data-step="-1">−</button><button class="ghost-btn" data-action="goal-progress" data-id="${esc(goal.id)}" data-step="1">+۱</button></div>` : ''}</article>`;
   }).join('');
-  return `<div class="page-heading"><div><span class="eyebrow">سیستم کوچکِ تداوم</span><h1>عادت‌ها و اهداف</h1><p>هدف‌ها را قابل‌اندازه‌گیری کن و به‌جای اتکا به انگیزه، رفتار روزانه را ثبت کن.</p></div><div class="inline-actions"><button class="secondary-btn" data-action="add-habit">${icon('plus')} عادت</button><button class="primary-btn" data-action="add-goal">${icon('target')} هدف جدید</button></div></div>
+  return `<div class="page-heading"><div><span class="eyebrow">سیستم کوچیکِ تداوم</span><h1>عادت‌ها و اهداف</h1><p>هدف‌ها رو قابل‌اندازه‌گیری کن و به‌جای تکیه به انگیزه، رفتار روزانه ی خودت رو ثبت کن.</p></div><div class="inline-actions"><button class="secondary-btn" data-action="add-habit">${icon('plus')} عادت</button><button class="primary-btn" data-action="add-goal">${icon('target')} هدف جدید</button></div></div>
     <div class="dashboard-grid"><div class="dashboard-main"><section class="panel"><div class="panel-title"><div><h3>ردیاب عادت هفتگی</h3><p>${fmtDate(weekStart, { day:'numeric', month:'long' })} تا ${fmtDate(addDays(weekStart,6), { day:'numeric', month:'long' })}</p></div><span class="soft-pill">شنبه تا جمعه</span></div>${habitCards ? `<div class="habit-grid">${habitCards}</div>` : emptyState('هنوز عادتی تعریف نکرده‌ای','یک رفتار کوچک و تکرارپذیر انتخاب کن؛ مثلاً ۲۰ دقیقه زبان یا ۱۰ دقیقه مرور.','افزودن عادت','add-habit')}</section>
-      <section class="panel"><div class="panel-title"><div><h3>مرور هفتگی</h3><p>بازبینی مسیر و تعریف اقدام اصلاحی برای هفتهٔ بعد</p></div><span class="soft-pill">هر هفته</span></div>${currentWeekReview ? `<p class="small-note">مرور این هفته ثبت شده است. می‌توانی آن را ویرایش کنی.</p><div class="review-stats"><div><strong>${minutesLabel(Math.floor(currentWeekReview.studySeconds / 60))}</strong><small>مطالعه</small></div><div><strong>${fa(currentWeekReview.completedTasks)}</strong><small>کار تکمیل‌شده</small></div><div><strong>${fa(currentWeekReview.completedHabits)}</strong><small>عادت انجام‌شده</small></div></div><button class="secondary-btn small" data-action="weekly-review">ویرایش مرور هفته</button>` : `<p class="small-note">یک بار در هفته، داده‌ها را ببین و یک مانع اصلی را به یک اقدام مشخص تبدیل کن.</p><button class="primary-btn small" data-action="weekly-review">ثبت مرور هفتگی</button>`}</section></div>
+      <section class="panel"><div class="panel-title"><div><h3>مرور هفتگی</h3><p>بازبینی مسیر و تعریف اقدام اصلاحی برای هفتهٔ بعد</p></div><span class="soft-pill">هر هفته</span></div>${currentWeekReview ? `<p class="small-note">مرور این هفته ثبت شده است. می‌تونی اون رو ادیت کنی.</p><div class="review-stats"><div><strong>${minutesLabel(Math.floor(currentWeekReview.studySeconds / 60))}</strong><small>مطالعه</small></div><div><strong>${fa(currentWeekReview.completedTasks)}</strong><small>کار تکمیل‌شده</small></div><div><strong>${fa(currentWeekReview.completedHabits)}</strong><small>عادت انجام‌شده</small></div></div><button class="secondary-btn small" data-action="weekly-review">ویرایش مرور هفته</button>` : `<p class="small-note">یک بار در هفته، داده‌ها رو ببین و یک مانع اصلی رو به یک اقدام مشخص تبدیل کن.</p><button class="primary-btn small" data-action="weekly-review">ثبت مرور هفتگی</button>`}</section></div>
       <div class="dashboard-side"><section class="panel"><div class="panel-title"><div><h3>هدف‌های فعال</h3><p>هدف‌های متصل به رفتار و زمان</p></div><button class="link-btn" data-action="add-goal">افزودن +</button></div>${goalCards ? `<div class="task-list">${goalCards}</div>` : emptyState('هدف فعالی نداری','یک هدف هفتگی یا ماهانه با معیار قابل‌اندازه‌گیری بساز.','افزودن هدف','add-goal')}</section><section class="panel"><div class="panel-title"><h3>ثبت حال روزانه</h3><span class="soft-pill">امروز</span></div>${renderCheckinSummary()}</section></div></div>`;
 }
 
 function renderCheckinSummary() {
   const checkin = state.checkins.find(item => item.date === today());
-  if (!checkin) return `<p class="small-note">حال و انرژی روزانه را کوتاه ثبت کن تا در مرورهای بعدی بتوانی الگوها را تشخیص بدهی.</p><button class="secondary-btn small" data-action="daily-checkin">ثبت حال امروز</button>`;
+  if (!checkin) return `<p class="small-note">حال و انرژی روزانه را کوتاه ثبت کن تا توی مرورهای بعدی بتونی الگوها رو تشخیص بدی.</p><button class="secondary-btn small" data-action="daily-checkin">ثبت حال امروز</button>`;
   return `<div class="side-stat"><span>حال امروز</span><strong>${fa(checkin.mood)}/۵</strong></div><div class="side-stat"><span>انرژی</span><strong>${fa(checkin.energy)}/۵</strong></div><p class="small-note">${esc(checkin.note || 'بدون یادداشت')}</p><button class="ghost-btn" data-action="daily-checkin">ویرایش</button>`;
 }
 
@@ -443,7 +443,7 @@ function openHabitModal(habit = null) {
 
 function openCheckinModal() {
   const old = state.checkins.find(item => item.date === today()) || {};
-  showModal(`<form class="modal-content" data-form="checkin"><div class="modal-head"><h3>حال و انرژی امروز</h3><button type="button" class="icon-btn" data-action="close-modal">${icon('close')}</button></div><div class="form-grid"><div class="form-field"><label>حال کلی (۱ تا ۵)</label><input class="form-control" name="mood" type="number" min="1" max="5" value="${Number(old.mood || 3)}"></div><div class="form-field"><label>سطح انرژی (۱ تا ۵)</label><input class="form-control" name="energy" type="number" min="1" max="5" value="${Number(old.energy || 3)}"></div><div class="form-field full"><label>یادداشت کوتاه</label><textarea class="form-control" name="note" maxlength="300" placeholder="چه چیزی امروز روی انرژی یا تمرکزت اثر گذاشت؟">${esc(old.note || '')}</textarea></div></div><p class="form-help">این داده برای شناخت الگوهای شخصی است و هیچ نمره یا قضاوتی به تو نمی‌دهد.</p><div class="form-actions"><button type="button" class="ghost-btn" data-action="close-modal">انصراف</button><button type="submit" class="primary-btn">ثبت</button></div></form>`);
+  showModal(`<form class="modal-content" data-form="checkin"><div class="modal-head"><h3>حال و انرژی امروز</h3><button type="button" class="icon-btn" data-action="close-modal">${icon('close')}</button></div><div class="form-grid"><div class="form-field"><label>حال کلی (۱ تا ۵)</label><input class="form-control" name="mood" type="number" min="1" max="5" value="${Number(old.mood || 3)}"></div><div class="form-field"><label>سطح انرژی (۱ تا ۵)</label><input class="form-control" name="energy" type="number" min="1" max="5" value="${Number(old.energy || 3)}"></div><div class="form-field full"><label>یادداشت کوتاه</label><textarea class="form-control" name="note" maxlength="300" placeholder="چه چیزی امروز روی انرژی یا تمرکزت اثر گذاشت؟">${esc(old.note || '')}</textarea></div></div><p class="form-help">این اطلاعات برای شناخت الگوهای شخصیته و قرار نیست هیچ نمره یا قضاوتی به تو بده.</p><div class="form-actions"><button type="button" class="ghost-btn" data-action="close-modal">انصراف</button><button type="submit" class="primary-btn">ثبت</button></div></form>`);
 }
 
 function openWeeklyReviewModal() {
@@ -460,7 +460,7 @@ function openTimerSettingsModal() {
 }
 
 function openSessionNoteModal() {
-  if (!state.timer) return toast('جلسهٔ فعالی برای یادداشت وجود ندارد.', 'error');
+  if (!state.timer) return toast('جلسهٔ فعالی برای یادداشت وجود نداره.', 'error');
   showModal(`<form class="modal-content" data-form="session-note"><div class="modal-head"><h3>یادداشت جلسهٔ جاری</h3><button type="button" class="icon-btn" data-action="close-modal">${icon('close')}</button></div><div class="form-field"><label>چه چیزی در این جلسه انجام دادی؟</label><textarea class="form-control" name="note" maxlength="500" placeholder="مثلاً ۱۵ واژه مرور شد و تمرین شنیداری انجام شد.">${esc(state.timer.note || '')}</textarea></div><div class="form-actions"><button type="button" class="ghost-btn" data-action="close-modal">انصراف</button><button type="submit" class="primary-btn">ذخیره یادداشت</button></div></form>`);
 }
 
@@ -481,7 +481,7 @@ let selectedTimerMode = 'stopwatch';
 function startTimer(subjectId, mode = selectedTimerMode) {
   const subject = findSubject(subjectId);
   if (!subject) {
-    toast('ابتدا یک موضوع مطالعه بساز.', 'error');
+    toast('اول یک موضوع مطالعه بساز.', 'error');
     openSubjectModal();
     return;
   }
@@ -491,7 +491,7 @@ function startTimer(subjectId, mode = selectedTimerMode) {
       else toast('تایمر این موضوع در حال اجراست.');
       return;
     }
-    const confirmSwitch = confirm(`تایمر «${state.timer.subjectName}» فعال است. می‌خواهی آن جلسه ثبت شود و تایمر «${subject.name}» شروع شود؟`);
+    const confirmSwitch = confirm(`تایمر «${state.timer.subjectName}» فعاله. می‌خوای اون جلسه ثبت بشه و تایمر «${subject.name}» شروع شه؟`);
     if (!confirmSwitch) return;
     stopTimer(false);
   }
@@ -544,8 +544,8 @@ async function sendTimerAlert(body) {
   const options = { body, icon: './icon-192.png', tag: 'rah180-timer', renotify: true, vibrate: [400, 150, 400] };
   try {
     const registration = await navigator.serviceWorker?.getRegistration();
-    if (registration) await registration.showNotification('راه ۱۸۰', options);
-    else new Notification('راه ۱۸۰', options);
+    if (registration) await registration.showNotification('Awesome', options);
+    else new Notification('Awesome', options);
   } catch { /* notification unavailable */ }
 }
 
@@ -579,16 +579,16 @@ function stopTimer(showToast = true) {
   }
   state.timer = null;
   persist();
-  if (showToast) toast(seconds > 0 ? `جلسه ثبت شد: ${timeLabel(seconds)}` : 'جلسهٔ خالی ذخیره نشد.');
+  if (showToast) toast(seconds > 0 ? `جلسه ثبت شد: ${timeLabel(seconds)}` : 'جلسه خالیه!.');
   render();
 }
 
 function runAutoPlan() {
-  if (!getPendingTasks().length) return toast('کار بازی برای زمان‌بندی وجود ندارد.', 'error');
-  if (plannerMode === 'day' && plannerDate < today()) return toast('برای روزهای گذشته چیدمان جدید ایجاد نمی‌شود.', 'error');
+  if (!getPendingTasks().length) return toast('کار بازی برای زمان‌بندی وجود نداره.', 'error');
+  if (plannerMode === 'day' && plannerDate < today()) return toast(' متاسفم برای روزهای گذشته چیدمان جدید ایجاد نمیشه.', 'error');
   const periodStart = plannerMode === 'week' ? startOfWeek(plannerDate) : plannerMode === 'month' ? startOfPersianMonth(plannerDate) : plannerDate;
   const samePeriod = plannerMode === 'week' ? startOfWeek(today()) === periodStart : plannerMode === 'month' ? startOfPersianMonth(today()) === periodStart : plannerDate === today();
-  if ((plannerMode === 'week' && periodStart < startOfWeek(today())) || (plannerMode === 'month' && periodStart < startOfPersianMonth(today()))) return toast('برای دوره‌های گذشته چیدمان جدید ایجاد نمی‌شود.', 'error');
+  if ((plannerMode === 'week' && periodStart < startOfWeek(today())) || (plannerMode === 'month' && periodStart < startOfPersianMonth(today()))) return toast('متاسفم برای دوره‌های گذشته چیدمان جدید ایجاد نمیشه.', 'error');
   const planAnchor = samePeriod ? today() : periodStart;
   const result = generatePlan(state.tasks, state.preferences, plannerMode, planAnchor);
   state.tasks = result.tasks;
@@ -633,8 +633,8 @@ async function exportBackup(shareToEmail = false) {
   const file = new File([blob], filename, { type: 'application/json' });
   if (shareToEmail && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
     try {
-      await navigator.share({ title: 'نسخهٔ پشتیبان راه ۱۸۰', text: 'فایل پشتیبان اطلاعات برنامهٔ راه ۱۸۰', files: [file] });
-      toast('منوی اشتراک‌گذاری باز شد؛ ایمیل را انتخاب و فایل را ارسال کن.');
+      await navigator.share({ title: 'نسخهٔ پشتیبان', text: 'فایل پشتیبان اطلاعات', files: [file] });
+      toast('منوی اشتراک‌گذاری باز شد؛ ایمیل رو انتخاب و فایل رو ارسالش کن.');
       return;
     } catch (error) {
       if (error?.name === 'AbortError') return;
@@ -642,7 +642,7 @@ async function exportBackup(shareToEmail = false) {
     }
   }
   downloadBlob(blob, filename);
-  toast(shareToEmail ? 'فایل دانلود شد؛ آن را به ایمیل خود پیوست کن.' : 'فایل پشتیبان دانلود شد.');
+  toast(shareToEmail ? 'فایل دانلود شد؛ اون رو به ایمیل خودت پیوست کن.' : 'فایل پشتیبان دانلود شد.');
 }
 
 async function importBackup(file) {
@@ -651,7 +651,7 @@ async function importBackup(file) {
     const text = await file.text();
     const parsed = JSON.parse(text);
     const imported = sanitizeImportedState(parsed);
-    if (!confirm('تمام اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین می‌شوند. ادامه می‌دهی؟')) return;
+    if (!confirm('تمام اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین میشن. ادامه می‌دی؟')) return;
     state = { ...freshState(), ...imported, timer: null };
     persist();
     navigate('dashboard');
@@ -688,11 +688,11 @@ function handleClick(event) {
     case 'delete-subject': {
       const subject = findSubject(id);
       if (!subject) break;
-      if (confirm(`موضوع «${subject.name}» حذف شود؟ سوابق مطالعه حفظ می‌شوند.`)) {
+      if (confirm(`موضوع «${subject.name}» حذف بشه؟ سوابق مطالعه‌ت حفظ میشن.`)) {
         state.subjects = state.subjects.filter(item => item.id !== id);
         state.tasks = state.tasks.map(task => task.subjectId === id ? { ...task, subjectId: '' } : task);
         if (state.timer?.subjectId === id) stopTimer(false);
-        persist(); render(); toast('موضوع حذف شد؛ سوابق قبلی باقی ماندند.');
+        persist(); render(); toast('موضوع حذف شد؛ اما سوابق قبلی باقی موندن.');
       }
       break;
     }
@@ -705,7 +705,7 @@ function handleClick(event) {
       break;
     }
     case 'delete-task':
-      if (confirm('این کار حذف شود؟')) { state.tasks = state.tasks.filter(item => item.id !== id); persist(); render(); toast('کار حذف شد.'); }
+      if (confirm('این کار حذف بشه؟')) { state.tasks = state.tasks.filter(item => item.id !== id); persist(); render(); toast('کار حذف شد.'); }
       break;
     case 'start-subject': startTimer(id, 'stopwatch'); break;
     case 'subject-history': openSubjectHistory(id); break;
@@ -724,7 +724,7 @@ function handleClick(event) {
       break;
     case 'timer-mode':
       selectedTimerMode = button.dataset.mode;
-      if (state.timer) toast('تغییر حالت برای جلسهٔ بعد اعمال می‌شود.');
+      if (state.timer) toast('تغییر حالت برای جلسهٔ بعد اعمال میشه.');
       else toast(selectedTimerMode === 'pomodoro' ? 'پومودورو انتخاب شد.' : 'کرنومتر آزاد انتخاب شد.');
       render();
       break;
@@ -745,11 +745,11 @@ function handleClick(event) {
     case 'auto-plan': runAutoPlan(); break;
     case 'add-goal': openGoalModal(); break;
     case 'edit-goal': openGoalModal(state.goals.find(item => item.id === id)); break;
-    case 'delete-goal': if (confirm('این هدف حذف شود؟')) { state.goals = state.goals.filter(item => item.id !== id); persist(); render(); } break;
+    case 'delete-goal': if (confirm('این هدف حذف بشه؟')) { state.goals = state.goals.filter(item => item.id !== id); persist(); render(); } break;
     case 'add-habit': openHabitModal(); break;
     case 'edit-habit': openHabitModal(state.habits.find(item => item.id === id)); break;
     case 'delete-habit':
-      if (confirm('این عادت حذف شود؟')) { state.habits = state.habits.filter(item => item.id !== id); state.habitLogs = state.habitLogs.filter(item => item.habitId !== id); persist(); render(); }
+      if (confirm('این عادت حذف بشه؟')) { state.habits = state.habits.filter(item => item.id !== id); state.habitLogs = state.habitLogs.filter(item => item.habitId !== id); persist(); render(); }
       break;
     case 'toggle-habit': {
       const key = button.dataset.date;
@@ -770,10 +770,10 @@ function handleClick(event) {
     case 'export-backup': exportBackup(false); break;
     case 'email-backup': exportBackup(true); break;
     case 'reset-data':
-      if (confirm('تمام داده‌های راه ۱۸۰ از این دستگاه حذف می‌شوند. این کار قابل بازگشت نیست. ابتدا نسخهٔ پشتیبان تهیه کرده‌ای؟')) {
+      if (confirm('همه ی داده‌ها از این دستگاه حذف میشن. این کار قابل برگشت نیست. قبلش نسخهٔ پشتیبان گرفتی؟')) {
         if (state.timer) stopTimer(false);
         localStorage.removeItem(STORAGE_KEY);
-        state = freshState(); persist(); navigate('dashboard'); toast('اطلاعات دستگاه پاک شد.');
+        state = freshState(); persist(); navigate('dashboard'); toast('اطلاعات پاک شد.');
       }
       break;
   }
@@ -790,7 +790,7 @@ function handleSubmit(event) {
   switch (type) {
     case 'task': {
       const title = String(get('title') || '').trim();
-      if (!title) return toast('عنوان کار را وارد کن.', 'error');
+      if (!title) return toast('عنوان کار رو وارد کن.', 'error');
       const id = String(get('id') || '');
       const old = state.tasks.find(item => item.id === id);
       const durationMin = clamp(getNumber('durationMin', 50), 5, 1000);
@@ -820,7 +820,7 @@ function handleSubmit(event) {
     }
     case 'subject': {
       const name = String(get('name') || '').trim();
-      if (!name) return toast('نام موضوع را وارد کن.', 'error');
+      if (!name) return toast('نام موضوع رو وارد کن.', 'error');
       const id = String(get('id') || '');
       const old = findSubject(id);
       const subject = { ...(old || {}), id: id || uid('subject'), name,
@@ -847,7 +847,7 @@ function handleSubmit(event) {
     }
     case 'habit': {
       const title = String(get('title') || '').trim();
-      if (!title) return toast('نام عادت را وارد کن.', 'error');
+      if (!title) return toast('نام عادت رو وارد کن.', 'error');
       const id = String(get('id') || '');
       const old = state.habits.find(item => item.id === id);
       const habit = { ...(old || {}), id: id || uid('habit'), title, emoji: String(get('emoji') || '✦').slice(0,8), color: String(get('color') || '#72dfd0'), createdAt: old?.createdAt || new Date().toISOString() };
@@ -893,7 +893,7 @@ function handleSubmit(event) {
       persist(); closeModal(); render(); toast('تنظیم بازه‌ها ذخیره شد.');
       break;
     case 'settings-general':
-      state.profile.name = String(get('name') || '').trim().slice(0,40) || 'برنامه‌ریز من';
+      state.profile.name = String(get('name') || '').trim().slice(0,40) || 'لیلی';
       state.preferences.theme = String(get('theme') || 'dark');
       state.preferences.dailyGoalMin = clamp(getNumber('dailyGoalMin', 180), 15, 900);
       persist(); closeModal(); render(); toast('تنظیمات عمومی ذخیره شد.');
@@ -901,10 +901,10 @@ function handleSubmit(event) {
     case 'settings-planning': {
       const dayStart = String(get('dayStart') || '07:00');
       const dayEnd = String(get('dayEnd') || '22:00');
-      if (toMinutes(dayEnd) <= toMinutes(dayStart)) return toast('ساعت پایان باید بعد از ساعت شروع باشد.', 'error');
+      if (toMinutes(dayEnd) <= toMinutes(dayStart)) return toast('ساعت پایان باید بعد از ساعت شروع باشه.', 'error');
       const highEnergyStart = String(get('highEnergyStart') || '08:00');
       const highEnergyEnd = String(get('highEnergyEnd') || '12:00');
-      if (toMinutes(highEnergyEnd) <= toMinutes(highEnergyStart)) return toast('پایان بازهٔ انرژی باید بعد از شروع آن باشد.', 'error');
+      if (toMinutes(highEnergyEnd) <= toMinutes(highEnergyStart)) return toast('پایان بازهٔ انرژی باید بعد از شروع اون باشه.', 'error');
       const activeDays = data.getAll('activeDays').map(Number).filter(n => n >= 0 && n <= 6);
       if (!activeDays.length) return toast('حداقل یک روز فعال انتخاب کن.', 'error');
       state.preferences.dayStart = dayStart;
@@ -947,7 +947,7 @@ function tick() {
     const subjectName = state.timer.subjectName;
     state.timer.alerted = true;
     pauseTimer();
-    toast(`بازهٔ تمرکز ${state.preferences.focusMin} دقیقه‌ای برای «${subjectName}» تمام شد. جلسه را ثبت کن و استراحت کن.`);
+    toast(`بازهٔ تمرکز ${state.preferences.focusMin} دقیقه‌ای برای «${subjectName}» تموم شد. جلسه رو ثبت کن و استراحت کن.`);
     sendTimerAlert(`بازهٔ تمرکز «${subjectName}» تمام شد.`);
     return;
   }
@@ -977,7 +977,7 @@ function initInstallPrompt() {
   $('#dismiss-install').addEventListener('click', () => { $('#install-banner').hidden = true; });
   window.addEventListener('appinstalled', () => {
     $('#install-banner').hidden = true;
-    toast('راه ۱۸۰ روی دستگاه نصب شد.');
+    toast('Awesome روی دستگاه نصب شد.');
   });
 }
 
