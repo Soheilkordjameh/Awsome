@@ -106,7 +106,7 @@ function updateChrome() {
   setText('#top-date', new Intl.DateTimeFormat('fa-IR', { calendar: 'persian', month: 'long', day: 'numeric', weekday: 'long' }).format(new Date()));
   const name = state.profile.name?.trim() || 'لیلی';
   setText('#profile-name', name);
-  setText('#profile-avatar', [...name][0] || 'ر');
+  setText('#profile-avatar', [...name][0] || 'A');
   const titleMap = { dashboard: 'نمای کلی', planner: 'برنامه‌ریز', subjects: 'موضوعات و درس‌ها', focus: 'تمرکز', insights: 'گزارش عملکرد', habits: 'عادت‌ها و اهداف', settings: 'تنظیمات' };
   setText('#page-title', titleMap[currentView] || 'Awesome');
   $$('.nav-item, .mobile-nav-item').forEach(button => button.classList.toggle('active', button.dataset.view === currentView));
